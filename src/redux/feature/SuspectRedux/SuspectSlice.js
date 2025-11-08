@@ -11,9 +11,10 @@ import {
   updateSuspectStatus,
   updateSuspectPersonalDetails,
   deleteSuspectById,
-  getAllFamilyMembers
+  getAllFamilyMembers,
+  getAllSuspectsOnlyAppointMentDone,
 } from "./SuspectThunx";
-
+// import { actions } from "react-table";
 
 const initialState = {
   suspects: [],
@@ -28,13 +29,11 @@ const initialState = {
   proposedPlan: null,
   suspects: [],
   singleSuspect: null,
-  familyMembers : [],
+  familyMembers: [],
 };
 
-
-
 const suspectSlice = createSlice({
-  name: 'suspect',
+  name: "suspect",
   initialState,
   reducers: {
     resetSuspectState: (state) => {
@@ -58,7 +57,7 @@ const suspectSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      
+
       // addFamilyMember
       .addCase(addFamilyMember.pending, (state) => {
         state.loading = true;
@@ -74,7 +73,7 @@ const suspectSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      
+
       // addFinancialInfo
       .addCase(addFinancialInfo.pending, (state) => {
         state.loading = true;
@@ -197,28 +196,43 @@ const suspectSlice = createSlice({
         state.loading = false;
         state.success = true;
         const deletedId = action.payload.id || action.payload._id;
-        state.suspects = state.suspects.filter(suspect => suspect._id !== deletedId);
+        state.suspects = state.suspects.filter(
+          (suspect) => suspect._id !== deletedId
+        );
       })
-    
+
       .addCase(deleteSuspectById.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-
       })
-      .addCase(getAllFamilyMembers.pending, (state)=>{
+      .addCase(getAllFamilyMembers.pending, (state) => {
         state.loading = true;
         state.error = null;
         state.success = false;
       })
-      .addCase(getAllFamilyMembers.fulfilled, (state, action)=>{
+      .addCase(getAllFamilyMembers.fulfilled, (state, action) => {
         state.loading = false;
         state.success = true;
-        state.familyMembers = action.payload
+        state.familyMembers = action.payload;
       })
-      .addCase(getAllFamilyMembers.rejected, (state, action)=>{
+      .addCase(getAllFamilyMembers.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
+      .addCase(getAllSuspectsOnlyAppointMentDone.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+        state.success = false;
+      })
+      .addCase(getAllSuspectsOnlyAppointMentDone.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+        state.familyMembers = action.payload;
+      })
+      .addCase(getAllSuspectsOnlyAppointMentDone.rejected, (state, actions) => {
+        state.loading = false;
+        state.error = actions.payload;
+      });
   },
 });
 

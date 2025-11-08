@@ -20,28 +20,29 @@ import importantDocumentsReducer from "./feature/ImpDocument/DocumentSlice";
 import LeadCityReducer from "./feature/LeadCity/CitySlice";
 import clientReducer from "./feature/ClientRedux/ClientSlice";
 import KycReducer from "./feature/ClientRedux/KycSlice";
-import documentSliceReducer from "./feature/kycdocument/documentslice"
-import  telecallerReducer from "./feature/telecaller/telecallerSlice"
-import telemarketerReducer from  "./feature/telemarketer/telemarketerSlice"
-import OEReducer from  "./feature/OE/OESlice"
-import OAReducer from  "./feature/OA/OASlice"
-import HRReducer from  "./feature/HR/HRSlice"
-import authReducer from "./feature/auth/authSlice"
-import dashboardReducer from  "./feature/showdashboarddata/dashboarddataSlice"
+import documentSliceReducer from "./feature/kycdocument/documentslice";
+import telecallerReducer from "./feature/telecaller/telecallerSlice";
+import telemarketerReducer from "./feature/telemarketer/telemarketerSlice";
+import OEReducer from "./feature/OE/OESlice";
+import OAReducer from "./feature/OA/OASlice";
+import HRReducer from "./feature/HR/HRSlice";
+import authReducer from "./feature/auth/authSlice";
+import dashboardReducer from "./feature/showdashboarddata/dashboarddataSlice";
+import CREReducer from "./feature/CRE/CRESlice";
 export const store = configureStore({
   reducer: {
-  telecaller: telecallerReducer,
-  telemarketer:telemarketerReducer,
-  OE:OEReducer,
-  OA:OAReducer,
-  HR:HRReducer,
-auth:authReducer,
-dashboard:dashboardReducer,
+    telecaller: telecallerReducer,
+    telemarketer: telemarketerReducer,
+    OE: OEReducer,
+    OA: OAReducer,
+    HR: HRReducer,
+    auth: authReducer,
+    dashboard: dashboardReducer,
     leadsource: leadSourceReducer,
     leadOccupation: LeadOccupationReducer,
     OccupationType: OccupationTypeReducer,
     client: clientReducer,
-    Kyc : KycReducer,
+    Kyc: KycReducer,
     leadArea: LeadAreaReducer,
     leadSubArea: LeadSubAreaReducer,
     leadCity: LeadCityReducer,
@@ -58,6 +59,7 @@ dashboard:dashboardReducer,
     officeDiary: officeDiaryReducer,
     officePurchase: officePurchaseReducer,
     importantDocuments: importantDocumentsReducer,
-    kycdoc:documentSliceReducer
+    kycdoc: documentSliceReducer,
+    CRE: CREReducer,
   },
 });

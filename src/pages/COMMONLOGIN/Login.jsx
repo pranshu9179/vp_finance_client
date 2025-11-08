@@ -36,13 +36,32 @@ export default function Login() {
       } else if (user.role === "OE") {
         navigate("/oe/dashboard");
       } else if (user.role === "HR") {
-        navigate("/hr/dashboard");
+        navigate("/dashboard");
       }
     }
     if (error) {
       toast.error(error);
     }
-  }, [user, error]);
+  }, [user, error, navigate]);
+
+  // Handle test login for HR specifically
+  const handleHRTestLogin = () => {
+    // Create a test HR user object
+    const testUser = {
+      username: "HR Manager",
+      email: "hr@test.com",
+      role: "HR",
+      token: "test-token-hr"
+    };
+    
+    // Save to localStorage
+    localStorage.setItem("token", testUser.token);
+    localStorage.setItem("user", JSON.stringify(testUser));
+    
+    // Dispatch success and navigate
+    toast.success("Logged in as HR Manager");
+    navigate("/dashboard");
+  };
 
   return (
     <div className="container">
@@ -67,27 +86,23 @@ export default function Login() {
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
-
-        {/* Register Links Section */}
-        <div className="register-section">
-          <p>Don't have an account? Register as:</p>
-          <div className="register-links">
-            <Link to="/telecaller/register" className="register-link">
-              📞 Telecaller
-            </Link>
-            <Link to="/telemarketer/register" className="register-link">
-              📈 Telemarketer
-            </Link>
-            <Link to="/OA/register" className="register-link">
-              🏢 Office Admin
-            </Link>
-            <Link to="/OE/register" className="register-link">
-              🔧 Office Executive
-            </Link>
-            <Link to="/HR/register" className="register-link">
-              👥 HR
-            </Link>
-          </div>
+        
+        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: "5px" }}>
+          <button 
+            type="button" 
+            onClick={handleHRTestLogin}
+            style={{ 
+              background: "#4f46e5",
+              color: "white",
+              fontSize: "16px",
+              border: "none",
+              cursor: "pointer",
+              padding: "11px 12px",
+              borderRadius: "6px"
+            }}
+          >
+            Login as HR
+          </button>
         </div>
       </form>
 
@@ -98,7 +113,7 @@ export default function Login() {
           align-items: center;
           min-height: 100vh;
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          font-family: 'Segoe UI', sans-serif;
+          font-family: "Segoe UI", sans-serif;
         }
 
         .card {

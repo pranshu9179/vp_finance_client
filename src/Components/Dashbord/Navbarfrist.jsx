@@ -66,7 +66,6 @@ const Navbarfristn = () => {
 
   return (
     <div className="vpfinancial-navbar">
- 
       <div className="blue-header px-3   py-2">
         <Container>
           <h1 className="brand-title mb-0">
@@ -162,15 +161,13 @@ const Navbarfristn = () => {
                       <Dropdown.Item as={Link} to="/lead-occupation">
                         Lead Occupation
                       </Dropdown.Item>
-                      
+
                       <Dropdown.Item as={Link} to="/occupation-type">
                         Occupation Type
                       </Dropdown.Item>
-
-
                     </div>
 
-                     <div className="col-md-4">
+                    <div className="col-md-4">
                       <h6 className="text-danger">Kyc Document</h6>
 
                       <Dropdown.Item as={Link} to="/kycdocument">
@@ -178,14 +175,13 @@ const Navbarfristn = () => {
                       </Dropdown.Item>
                     </div>
 
-                      <div className="col-md-4">
+                    <div className="col-md-4">
                       <h6 className="text-danger">Task assign</h6>
 
                       <Dropdown.Item as={Link} to="/task-assign">
                         Task Assign
                       </Dropdown.Item>
                     </div>
-
                   </div>
                 </Dropdown.Menu>
               </Dropdown>
@@ -204,7 +200,7 @@ const Navbarfristn = () => {
                     {/* Task Master */}
                     <div className="col-md-4">
                       <h6 className="text-danger">Suspect</h6>
-                      
+
                       <Dropdown.Item as={Link} to="/suspect/add">
                         Add Suspect
                       </Dropdown.Item>
@@ -217,28 +213,31 @@ const Navbarfristn = () => {
                     </div>
                     <div className="col-md-4">
                       <h6 className="text-danger">Prospect</h6>
-                        <Dropdown.Item as={Link} to="/prospect/add">
+                      <Dropdown.Item as={Link} to="/prospect/add">
                         Add Prospect
                       </Dropdown.Item>
                       <Dropdown.Item as={Link} to="/prospect">
                         Prospect List
                       </Dropdown.Item>
-                    
                     </div>
 
                     <div className="col-md-4">
                       <h6 className="text-danger">Client</h6>
-                      
-<Dropdown.Item as={Link} to="/client/add" state={{ tab: "add" }}>
-  Add Client
-</Dropdown.Item>
-                     <Dropdown.Item as={Link} to="/client" state={{ tab: "display" }}>
-  Client List
-</Dropdown.Item>
 
-
-                
-                     
+                      <Dropdown.Item
+                        as={Link}
+                        to="/client/add"
+                        state={{ tab: "add" }}
+                      >
+                        Add Client
+                      </Dropdown.Item>
+                      <Dropdown.Item
+                        as={Link}
+                        to="/client"
+                        state={{ tab: "display" }}
+                      >
+                        Client List
+                      </Dropdown.Item>
                     </div>
 
                     {/* Location Master */}
@@ -270,7 +269,7 @@ const Navbarfristn = () => {
                       <Dropdown.Item as={Link} to="/vacancy-notice">
                         Vacancy Notice
                       </Dropdown.Item>
-                         <Dropdown.Item as={Link} to="/addcandidate">
+                      <Dropdown.Item as={Link} to="/addcandidate">
                         Add Candidate
                       </Dropdown.Item>
                       <Dropdown.Item as={Link} to="/career-enquiry">
@@ -292,7 +291,7 @@ const Navbarfristn = () => {
                         Joining Data
                       </Dropdown.Item>
                       <Dropdown.Item as={Link} to="/job-profile-target-admin">
-                        Job Profile & Target
+                        Show Appointments
                       </Dropdown.Item>
                     </div>
 
@@ -338,6 +337,24 @@ const Navbarfristn = () => {
                         Employee Training
                       </Dropdown.Item>
                     </div>
+
+                    <div className="col-md-4">
+                      <h6 className="text-danger">Office Executive</h6>
+                      <Dropdown.Item
+                        as={Link}
+                        to="/job-profile-target-office-executive"
+                      >
+                        Job Profile & Target
+                      </Dropdown.Item>
+
+                      <h6 className="text-danger mt-3">HR Rules</h6>
+                      <Dropdown.Item as={Link} to="/hr-rules">
+                        HR Rules & Regulations
+                      </Dropdown.Item>
+                      <Dropdown.Item as={Link} to="/employee-training">
+                        Employee Training
+                      </Dropdown.Item>
+                    </div>
                   </div>
                 </Dropdown.Menu>
               </Dropdown>
@@ -363,7 +380,7 @@ const Navbarfristn = () => {
                       <Dropdown.Item as={Link} to="/vacancy-notice">
                         Vacancy Notice
                       </Dropdown.Item>
-                               <Dropdown.Item as={Link} to="/addcandidate">
+                      <Dropdown.Item as={Link} to="/addcandidate">
                         Add Candidate
                       </Dropdown.Item>
                       <Dropdown.Item as={Link} to="/career-enquiry">

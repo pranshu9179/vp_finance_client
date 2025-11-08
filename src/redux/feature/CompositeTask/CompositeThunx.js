@@ -67,8 +67,8 @@ export const fetchCompositeTaskById = createAsyncThunk(
 export const updateCompositeTask = createAsyncThunk(
   "compositeTask/update",
   async ({ id, formData }, { rejectWithValue }) => {
-    console.log(id,formData);
-    
+    console.log(id, formData);
+
     try {
       const response = await axios.put(
         `${API_URL}/${id}?type=composite`,
@@ -78,7 +78,7 @@ export const updateCompositeTask = createAsyncThunk(
         }
       );
       console.log(response);
-      
+
       return response?.data?.task;
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || err.message);
@@ -91,7 +91,7 @@ export const deleteCompositeTask = createAsyncThunk(
   "compositeTask/delete",
   async (id, { rejectWithValue }) => {
     console.log(id);
-    
+
     try {
       await axios.delete(`${API_URL}/delete/${id}?type=composite`);
       return id;
